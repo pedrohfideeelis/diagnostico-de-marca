@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de marca · @ophfidelis</title>
+<meta name="description" content="Eu faço um raio-x completo do seu Instagram e te devolvo o que tá travando sua marca e o que eu mudaria primeiro. É na faixa.">
+<meta property="og:title" content="Diagnóstico de marca 100% gratuito · @ophfidelis">
+<meta property="og:description" content="Raio-x completo do seu Instagram: o que tá travando e o que eu mudaria primeiro. É na faixa, relaxa.">
+<meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "Quinn"; src: url("fonts/Quinn.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Dirtyline"; src: url("fonts/Dirtyline.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Widdershins"; src: url("fonts/Widdershins.woff2") format("woff2"); font-display: swap; }
+
+  :root {
+    --preto: #101010;
+    --preto-2: #181818;
+    --offwhite: #EFEFEF;
+    --roxo: #8338EC;
+    --roxo-profundo: #36018F;
+    --cinza: #9a9a9a;
+    --display: "Quinn", "Anton", Impact, sans-serif;
+    --dirty: "Dirtyline", "Anton", sans-serif;
+    --texto: "Space Grotesk", system-ui, sans-serif;
+    --mao: "Widdershins", "Caveat", cursive;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--preto); scroll-behavior: smooth; }
+  body {
+    background: var(--preto); color: var(--offwhite);
+    font-family: var(--texto); font-size: 18px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  /* a Quinn tem ligaduras (ME, EN, LE...) que quebram palavras como "começar" */
+  h1, h2, .n, .num, .tag-conta, .duvida { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+
+  /* grão de filme */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .14;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 28px 0 0; }
+  .assinatura { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--cinza); font-weight: 500; }
+
+  /* ---------- HERO ---------- */
+  .hero { min-height: calc(100svh - 48px); display: flex; flex-direction: column; justify-content: center; padding: 48px 0 72px; position: relative; }
+  /* entrada do hero */
+  .entra { opacity: 0; animation: entra .8s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes entra { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  .tag-conta { animation-delay: .75s !important; }
+  .topo { position: relative; z-index: 0; overflow: hidden; }
+  .faixa {
+    background: var(--offwhite); color: var(--roxo); transform: rotate(-2deg); margin: -10px -20px 0;
+    padding: 14px 0 10px; overflow: hidden; position: relative; z-index: 2;
+    backface-visibility: hidden;
+  }
+  .faixa .trilho { display: flex; width: max-content; will-change: transform; transform: translate3d(0,0,0); }
+  .faixa span { font-family: var(--display); font-size: 34px; line-height: 1; text-transform: uppercase; white-space: nowrap; padding-right: 28px; font-variant-ligatures: none; }
+  .apoio {
+    font-family: var(--dirty); text-transform: lowercase; font-size: clamp(24px, 5vw, 34px);
+    line-height: 1.1; color: var(--offwhite); margin-bottom: 30px; max-width: 560px;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(64px, 15vw, 156px); line-height: .84; padding-bottom: .5em;
+  }
+  .tagwrap { position: relative; display: inline-block; }
+  .tag-conta {
+    position: absolute; left: 52%; top: 74%; white-space: nowrap;
+    font-size: clamp(26px, .34em, 52px); line-height: 1; padding: .2em .32em .08em;
+    background: var(--roxo); color: var(--offwhite);
+    transform: rotate(-4deg); box-shadow: 0 6px 0 var(--roxo-profundo);
+    animation: carimbo .6s cubic-bezier(.2,1.6,.4,1) .3s both;
+  }
+  @keyframes carimbo { from { transform: rotate(-14deg) scale(1.6); opacity: 0; } to { transform: rotate(-4deg) scale(1); opacity: 1; } }
+
+  .hero p.sub { font-size: 21px; max-width: 580px; }
+  .hero p.sub strong { color: var(--roxo); font-weight: 700; }
+  .nota {
+    font-family: var(--mao); color: var(--offwhite); font-size: 28px; line-height: 1.1;
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; transform: rotate(-3deg);
+  }
+  .nota svg { width: 54px; height: 30px; flex: none; }
+  .hero .cta-topo { margin-top: 36px; }
+
+  /* ---------- BOTÕES (retos, tortinhos como a tag) ---------- */
+  .btn {
+    display: inline-block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1;
+    text-transform: uppercase; font-variant-ligatures: none; font-feature-settings: "liga" 0;
+    background: var(--roxo); color: var(--offwhite); border: 0; border-radius: 0;
+    padding: 20px 32px 16px; cursor: pointer; text-decoration: none; letter-spacing: .02em;
+    transform: rotate(-1.5deg); box-shadow: 0 6px 0 var(--roxo-profundo);
+    transition: transform .18s, box-shadow .18s, background .18s;
+  }
+  .btn:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 9px 0 var(--roxo-profundo); }
+  .btn:active { transform: rotate(0deg) translateY(3px); box-shadow: 0 2px 0 var(--roxo-profundo); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn-zap { background: var(--offwhite); color: var(--roxo); box-shadow: 0 6px 0 var(--roxo-profundo); transform: rotate(1.5deg); display: inline-flex; align-items: center; gap: 12px; }
+  .btn-zap svg { width: 28px; height: 28px; flex: none; margin-top: -4px; }
+  .btn-zap:hover { box-shadow: 0 9px 0 var(--roxo-profundo); }
+  .btn-branco { background: var(--offwhite); color: var(--roxo); box-shadow: 0 6px 0 var(--roxo-profundo); transform: rotate(1.5deg); }
+  .secao-cta { margin-top: 44px; }
+  @media (max-width: 560px) { .btn { font-size: 24px; padding: 18px 22px 14px; } }
+
+  /* ---------- SEÇÕES ---------- */
+  section { padding: 72px 0; }
+  h2 {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(46px, 10vw, 80px); line-height: .86; margin-bottom: 36px;
+  }
+  h2 .r { color: var(--roxo); }
+
+  /* O QUE VOCÊ RECEBE: faixa roxa, é o destaque da página */
+  .recebe { background: var(--roxo); }
+  .recebe h2 .r { color: var(--roxo-profundo); }
+  .itens { list-style: none; display: grid; gap: 18px; }
+  .item {
+    display: grid; grid-template-columns: 84px 1fr; gap: 20px; align-items: center;
+    background: var(--preto); padding: 26px 28px; box-shadow: 8px 8px 0 var(--roxo-profundo);
+    transition: transform .2s, box-shadow .2s, opacity .7s cubic-bezier(.2,.8,.2,1), translate .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .item:nth-child(odd) { transform: rotate(-.6deg); }
+  .item:nth-child(even) { transform: rotate(.6deg); }
+  .item:hover { transform: rotate(0) translate(-3px, -3px); box-shadow: 12px 12px 0 var(--roxo-profundo); }
+  .item .n {
+    font-family: var(--display); font-size: 72px; line-height: .8; color: var(--roxo);
+    text-align: center; transition: transform .25s;
+  }
+  .item:hover .n { transform: scale(1.12) rotate(-6deg); }
+  .item b { display: block; font-size: 22px; line-height: 1.2; margin-bottom: 4px; }
+  .item span.d { color: #bdbdbd; display: block; }
+  @media (max-width: 560px) {
+    .item { grid-template-columns: 56px 1fr; gap: 14px; padding: 22px 20px; }
+    .item .n { font-size: 52px; }
+    .item b { font-size: 19px; }
+  }
+
+  /* COMO FUNCIONA */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .passo {
+    background: var(--preto-2); padding: 26px 22px; border: 2px solid #262626; position: relative;
+    transition: transform .2s, border-color .2s, background .2s, opacity .7s cubic-bezier(.2,.8,.2,1), translate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1);
+  }
+  .passo:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--roxo); background: #1c1626; }
+  .passo .icone {
+    width: 56px; height: 56px; display: grid; place-items: center; background: var(--roxo);
+    transform: rotate(-4deg); margin-bottom: 18px; transition: transform .3s;
+  }
+  .passo:hover .icone { transform: rotate(6deg) scale(1.08); }
+  .passo .icone svg { width: 30px; height: 30px; }
+  .passo .num { position: absolute; top: 14px; right: 18px; font-family: var(--display); font-size: 44px; line-height: 1; color: #2e2e2e; transition: color .2s; }
+  .passo:hover .num { color: var(--roxo); }
+  .passo .t { display: block; font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+  .passo p { font-size: 16px; color: #bdbdbd; }
+  .passo p b { color: var(--offwhite); }
+  @media (max-width: 680px) { .passos { grid-template-columns: 1fr; } }
+
+  /* FORM */
+  .form-sec { border-top: 1px solid #2a2a2a; }
+  form { display: grid; gap: 20px; }
+  label { display: grid; gap: 8px; font-weight: 500; font-size: 16px; }
+  input, textarea {
+    font: inherit; color: var(--offwhite); background: var(--preto-2);
+    border: 2px solid #2e2e2e; border-radius: 0; padding: 14px 16px; width: 100%;
+    transition: border-color .15s;
+  }
+  input:focus, textarea:focus { outline: none; border-color: var(--roxo); }
+  textarea { min-height: 130px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .privacidade { font-size: 14px; color: var(--cinza); }
+  .erro { color: #ff8a8a; font-size: 15px; min-height: 1em; }
+  .enviar-linha { padding-top: 6px; }
+
+
+  footer { padding: 56px 0 72px; border-top: 1px solid #2a2a2a; }
+  footer .duvida { font-family: var(--display); text-transform: uppercase; font-size: clamp(34px, 7vw, 48px); line-height: .9; margin-bottom: 26px; }
+  footer .duvida .r { color: var(--roxo); }
+  footer .assinatura { margin-top: 48px; }
+
+  /* animação de entrada */
+  .revela { opacity: 0; translate: 0 40px; transition: opacity .7s cubic-bezier(.2,.8,.2,1), translate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1); }
+  .item.revela:nth-child(odd) { translate: -60px 0; }
+  .item.revela:nth-child(even) { translate: 60px 0; }
+  .passo.revela { translate: 0 50px; scale: .92; }
+  h2.revela { translate: -40px 0; }
+  .revela.on, .item.revela.on, .passo.revela.on, h2.revela.on { opacity: 1; translate: 0 0; scale: 1; }
+  @keyframes sobe { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .revela { opacity: 1; translate: 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topo">
+<div class="wrap">
+  <header><div class="assinatura">@ophfidelis</div></header>
+
+  <div class="hero">
+    <p class="apoio entra" style="animation-delay:.1s">eu tenho a solução que você precisa.</p>
+    <h1 class="entra" style="animation-delay:.25s">Diagnóstico<br><span class="tagwrap">de marca<span class="tag-conta">100% gratuito</span></span></h1>
+    <p class="sub entra" style="animation-delay:.45s">Você me conta o que tá pegando no seu negócio. Eu faço um <strong>raio-x completo do seu Instagram</strong> e te devolvo o que tá travando e o que eu mudaria primeiro.</p>
+    <div class="entra" style="animation-delay:.6s"><div class="nota">
+      <svg viewBox="0 0 54 30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c10 16 26 19 44 14"/><path d="M38 12l9 8-11 4"/></svg>
+      é na faixa, relaxa
+    </div></div>
+    <div class="cta-topo entra" style="animation-delay:.75s"><a class="btn" href="#pedido">Quero meu diagnóstico grátis</a></div>
+  </div>
+</div>
+</div>
+<div class="faixa" aria-hidden="true"><div class="trilho">
+  <span>diagnóstico de marca ✦ 100% gratuito ✦ diagnóstico de marca ✦ 100% gratuito ✦ diagnóstico de marca ✦ 100% gratuito ✦</span>
+  <span>diagnóstico de marca ✦ 100% gratuito ✦ diagnóstico de marca ✦ 100% gratuito ✦ diagnóstico de marca ✦ 100% gratuito ✦</span>
+</div></div>
+
+<section class="recebe">
+  <div class="wrap">
+    <h2 class="revela">O que você<br><span class="r">recebe</span></h2>
+    <ul class="itens">
+      <li class="item revela"><span class="n">01</span><div><b>O que tá travando sua marca</b><span class="d">Visual, mensagem e constância, do jeito que o seu cliente enxerga.</span></div></li>
+      <li class="item revela"><span class="n">02</span><div><b>O que eu mudaria primeiro</b><span class="d">Em ordem de prioridade, pra você não sair mexendo em tudo ao mesmo tempo.</span></div></li>
+      <li class="item revela"><span class="n">03</span><div><b>Um próximo passo prático</b><span class="d">Uma coisa que dá pra fazer já essa semana.</span></div></li>
+    </ul>
+    <div class="secao-cta revela"><a class="btn btn-branco" href="#pedido">Bora destravar minha marca</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="revela">Como <span class="r">funciona</span></h2>
+    <div class="passos">
+      <div class="passo revela">
+        <span class="num">1</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#EFEFEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
+        <span class="t">Você preenche</span><p>Aqui embaixo. Leva 1 minuto.</p>
+      </div>
+      <div class="passo revela">
+        <span class="num">2</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#EFEFEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5h6M10.5 7.5v6"/></svg></div>
+        <span class="t">Eu faço o raio-x</span><p>Analiso seu Instagram com calma, post por post.</p>
+      </div>
+      <div class="passo revela">
+        <span class="num">3</span>
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="#EFEFEF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+        <span class="t">Você recebe</span><p>O diagnóstico direto no seu WhatsApp.</p>
+      </div>
+    </div>
+    <div class="secao-cta revela"><a class="btn" href="#pedido">Preencher o formulário agora</a></div>
+  </div>
+</section>
+
+<section class="form-sec" id="pedido">
+  <div class="wrap">
+    <div id="form-box">
+      <h2 class="revela">Bora <span class="r">começar?</span></h2>
+      <form id="form" novalidate>
+        <label>Seu nome
+          <input name="nome" autocomplete="name" required maxlength="120">
+        </label>
+        <label>O @ da sua marca no Instagram
+          <input name="instagram" placeholder="@suamarca" autocapitalize="off" required maxlength="60">
+        </label>
+        <label>Seu WhatsApp (com DDD)
+          <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(62) 99999-9999" required maxlength="30">
+        </label>
+        <label>O que mais te incomoda na sua marca hoje?
+          <textarea name="incomodo" placeholder="Me conta com detalhes o que tá te incomodando" required maxlength="1800"></textarea>
+        </label>
+        <div class="hp" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+        <p class="erro" id="erro" role="alert"></p>
+        <div class="enviar-linha"><button class="btn" id="enviar" type="submit">Pedir meu diagnóstico</button></div>
+        <p class="privacidade">Seus dados ficam só comigo e servem só pra eu te mandar o diagnóstico.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="duvida">Ficou com <span class="r">dúvida?</span></p>
+    <a class="btn btn-zap" href="https://wa.me/5562994500960?text=Oi%20Pedro%2C%20vim%20pela%20p%C3%A1gina%20do%20diagn%C3%B3stico%20e%20fiquei%20com%20uma%20d%C3%BAvida%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="M16 3.5A12.5 12.5 0 0 0 5.2 22.3L3.5 28.5l6.4-1.7A12.5 12.5 0 1 0 16 3.5z"/><path fill="currentColor" d="M11.6 9.6c.3-.6.6-.6 1-.6h.8c.3 0 .6.1.8.6l1.1 2.6c.1.3.1.6-.1.9l-.7.9c-.2.2-.2.5-.1.7.6 1.1 1.4 2 2.3 2.7.8.6 1.5.9 2 1.1.3.1.5 0 .7-.2l.9-1.1c.2-.3.5-.3.8-.2l2.5 1.2c.3.2.5.3.5.6 0 .5-.1 1.4-.7 2s-1.6 1.1-2.6 1c-1.1-.1-3.6-.9-5.9-3-2-1.9-3.1-4-3.4-5.1-.4-1.2.1-2.3.5-2.9z"/></svg>Me chama no WhatsApp</a>
+    <div class="assinatura">@ophfidelis · design, social media e landing pages</div>
+  </div>
+</footer>
+
+<script>
+  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Animação de scroll: entra quando aparece, sai quando some (fica fluido subindo e descendo)
+  (function () {
+    const els = document.querySelectorAll(".revela");
+    if (semMovimento || !("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("on")); return; }
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach(en => {
+        const el = en.target;
+        if (en.isIntersecting) {
+          const irmaos = [...el.parentElement.querySelectorAll(":scope > .revela")];
+          const atraso = Math.max(0, irmaos.indexOf(el)) * 110;
+          el.style.transitionDelay = atraso + "ms";
+          el.classList.add("on");
+          clearTimeout(el._t); el._t = setTimeout(() => { el.style.transitionDelay = ""; }, atraso + 850);
+        } else if (en.boundingClientRect.top > 0) {
+          el.style.transitionDelay = "0ms";
+          el.classList.remove("on");
+        }
+      });
+    }, { threshold: .12, rootMargin: "0px 0px -8% 0px" });
+    els.forEach(el => io.observe(el));
+  })();
+
+  // Faixa: roda sozinha e acelera/inverte com o scroll
+  (function () {
+    const trilho = document.querySelector(".faixa .trilho");
+    if (!trilho || semMovimento) return;
+    let x = 0, ultimoY = scrollY, impulso = 0, antes = performance.now();
+    function quadro(agora) {
+      const dt = Math.min(64, agora - antes); antes = agora;
+      const dy = scrollY - ultimoY; ultimoY = scrollY;
+      impulso = impulso * 0.88 + dy * 0.12;
+      impulso = Math.max(-4, Math.min(4, impulso));
+      x -= (0.06 * dt) + impulso;
+      const metade = trilho.scrollWidth / 2;
+      if (metade > 0) { x = ((x % metade) - metade) % metade; }
+      trilho.style.transform = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  })();
+
+  const origem = new URLSearchParams(location.search).get("origem") || "bio";
+
+  const form = document.getElementById("form");
+  const erro = document.getElementById("erro");
+  const btn = document.getElementById("enviar");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    erro.textContent = "";
+    const dados = Object.fromEntries(new FormData(form));
+    dados.origem = origem;
+    if (!dados.nome.trim() || !dados.instagram.trim() || dados.whatsapp.replace(/\D/g, "").length < 10 || !dados.incomodo.trim()) {
+      erro.textContent = "Preenche todos os campos aí (WhatsApp com DDD).";
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Enviando...";
+    try {
+      const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.erro || "Deu ruim aqui. Tenta de novo ou me chama no zap.");
+      const q = new URLSearchParams({ nome: dados.nome.trim().split(" ")[0] });
+      if (j.prazo) q.set("prazo", j.prazo);
+      location.href = "obrigado.html?" + q.toString();
+    } catch (err) {
+      erro.textContent = err.message;
+      btn.disabled = false; btn.textContent = "Pedir meu diagnóstico";
+    }
+  });
+</script>
+</body>
+</html>
